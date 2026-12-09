@@ -1,0 +1,1102 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.12in,textheight=8.92in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The strong chromatic number of graphs with small codegree},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfkeywords={strong chromatic number, independent transversal, common neighborhood, forbidden biclique, list coloring}}
+\raggedbottom
+\emergencystretch=1em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{coverlemma}{Lemma 1a}
+\newtheorem*{locallemma}{Lemma 1b}
+\newtheorem*{sourcelemma}{Source bound}
+\newtheorem*{localization}{Balanced localization lemma}
+\newcommand{\str}{\mathrm{str}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\textnormal{\footnotesize ORCID #1}}}
+\title{The strong chromatic number of graphs\\with small codegree}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}\\
+\orcid{0009-0009-2486-2485}
+\and Peiwei Wu\\\orcid{0009-0008-3096-1669}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(t\ge2\) be fixed. We prove that for every \(\eps>0\) there is a
+\(\kappa>0\) such that a graph of sufficiently large maximum degree
+\(\Delta\) has strong chromatic number at most \(\ceil{(1+\eps)\Delta}\)
+if every \(t\) vertices have at most \(\kappa\Delta\) common neighbors.
+In particular, the optimal asymptotic coefficient is one for graphs
+excluding any fixed complete bipartite graph with both sides of size at
+least two. The partition into blocks is arbitrary. We distribute each
+block evenly among a common set of bins and move vertices within small
+groups of bins to eliminate the largest individual contributions to local
+degree. An independent transversal argument inside each bin then gives
+a full packing. We also prove a list version for colors of low
+multiplicity within blocks.
+\end{abstract}
+
+\section*{Introduction}
+A strong coloring must be proper on the edges of a graph and use every
+color in every block of a prescribed partition. The partition can place
+a whole neighborhood in one block, even in a forest. We ask how much
+a bound on intersections of neighborhoods can compensate for this freedom.
+
+All graphs are finite and simple. For a graph \(G\) and an integer \(t\ge2\), put
+\[
+ N(T)=\bigcap_{v\in T}N_G(v),\qquad
+ \lambda_t(G)=\max_{T\in\binom{V(G)}t}|N(T)|,
+\]
+taking the maximum to be zero when there are fewer than \(t\) vertices.
+For an integer \(k\ge1\), pad \(G\) with
+\(k\ceil{|V(G)|/k}-|V(G)|\) isolated vertices. The \emph{strong
+chromatic number} \(\chi_{\str}(G)\) is the least \(k\) such that every
+partition of this padded graph into blocks of size \(k\) admits a proper
+\(k\)-coloring with each color represented once per block. An
+\emph{independent transversal} (IT) meets each block exactly once and
+spans no edge. The blocks may have different sizes. For equal
+blocks of size \(k\), a strong coloring is equivalently a packing of
+\(k\) disjoint ITs.
+
+\begin{theorem}[Strong coloring]\label{th:strong}
+For every integer \(t\ge2\) and every \(0<\eps<1\) there exist
+\(\kappa>0\) and \(\Delta_0\ge1\) such that, whenever
+\(\Delta\ge\Delta_0\), \(\Delta(G)\le\Delta\), and
+\(\lambda_t(G)\le\kappa\Delta\),
+\[
+                 \chi_{\str}(G)\le\ceil{(1+\eps)\Delta}.
+\]
+In fact every common block size \(j\ge\ceil{(1+\eps)\Delta}\) works,
+with the padding appropriate to \(j\).
+\end{theorem}
+
+\begin{theorem}[Independent transversals]\label{th:it}
+Fix \(t\ge2\) and \(\eps>0\). There exist \(\kappa>0\) and \(d_0\ge1\)
+such that if \(d\ge d_0\), \(\Delta(G)\le d\), and
+\(\lambda_t(G)\le\kappa d\), then every partition into blocks of size
+at least \((1+\eps)d\) has an independent transversal.
+\end{theorem}
+The constants in the two theorems can be taken equal for the same
+\(t,\eps\). There is no restriction on \(|V(G)|\) or on the number
+\(d_B(v)=|N_G(v)\cap B|\) of neighbors that an individual vertex sends
+into an individual block.
+
+\begin{corollary}[Forbidden bicliques]\label{th:biclique}
+Fix \(t\ge2\) and \(0<\eps<1\), and take \(\kappa,\Delta_0\) from
+Theorem~\ref{th:strong}. If \(\Delta(G)\le\Delta\), \(\Delta\ge\Delta_0\),
+and \(G\) is \(K_{t,s}\)-free with \(s-1\le\kappa\Delta\), then
+\(\chi_{\str}(G)\le\ceil{(1+\eps)\Delta}\). Thus for fixed \(t,s\ge2\)
+the bound is \((1+o_{t,s}(1))\Delta\), and in particular it is
+\((1+o(1))\Delta\) for \(C_4\)-free graphs.
+\end{corollary}
+\begin{proof}
+A common neighbor of a \(t\)-set lies outside the set, so \(s\) such
+neighbors give a \(K_{t,s}\) as a subgraph. Hence
+\(\lambda_t(G)\le s-1\). Apply Theorem~\ref{th:strong} and then let
+\(\eps\) tend to zero in the asymptotic assertion.
+\end{proof}
+
+Stars witness sharpness. The triangle-free graph \(K_{\Delta,\Delta}\) has
+strong chromatic number \(2\Delta\) (Section~\ref{sec:examples}). For
+graphs of maximum degree \(\Delta\), Haxell's \((11/4+o(1))\Delta\)
+remains the best general upper bound \cite{hax08}. The codegree hypothesis
+saves \(7/4\) in the leading coefficient. Closing the gap between \(2\)
+and \(11/4\) for unrestricted graphs remains open.
+
+\begin{theorem}[Low-multiplicity list strong coloring]\label{th:list}
+For each integer \(t\ge2\) there exist \(\sigma>0\) and \(d_0\ge1\)
+with the following property. Let \(d\ge d_0\), \(\Delta(G)\le d\), and
+\(\lambda_t(G)\le\sigma d\). Partition \(V(G)\) into arbitrary blocks
+and give each \(v\) a list \(L(v)\) of at least \(d\) colors. If every
+color occurs in at most \(\sigma d\) lists in each block, then the graph
+obtained by completing the blocks to cliques has a proper coloring from
+these lists.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Early work of Alon \cite{alon88,alon92} and Fellows \cite{fellows}
+connects strong coloring with independent representatives.
+Alon \cite{alon92} obtained a linear upper bound. Haxell proved first
+the \(3\Delta-1\) bound \cite{hax04} and then the asymptotic bound
+above. Aharoni, Berger and Ziv \cite{abz} formulated the
+\(2\Delta\) conjecture. In the dense range Axenovich and Martin
+\cite{am} obtained \(2\Delta\) for \(\Delta\ge |V(G)|/6\), and
+Lo and Sanhueza-Matamala \cite{lo} obtained \((2+o(1))\Delta\) when
+\(\Delta\ge c|V(G)|\) for fixed \(c>0\).
+
+For a single transversal Haxell's \(2\Delta\) theorem \cite{hax01}
+allows arbitrary partitions. Graf, Harris and Haxell \cite{ghh}
+gave algorithms for weighted transversals and strong coloring.
+Loh and Sudakov \cite{ls} obtained a transversal from blocks of size
+\((1+\eps)d\) when the maximum degree is at most \(d\) and the local
+degree \(\max_{v,B} d_B(v)\) is sufficiently small relative to \(d\).
+Glock and Sudakov \cite{gs} and Kang and Kelly \cite{kk} developed
+versions with a bound on the average degree in each block. The local
+degree condition in these results depends on the partition. Putting the
+leaves of a star in one block gives local degree \(d\), although every
+pair of vertices has at most one common neighbor. Under a local degree
+hypothesis Chakraborti and Tran \cite{ct} obtained an approximate packing. For block size \(n\), maximum degree at most \((1-\eps)n\), and local
+degree \(o(n)\), they obtain at least \(\floor{(1-\eps)n}\) disjoint ITs.
+
+Dai and Gan \cite{dg} consider \(r\)-uniform hypergraphs for \(r\ge3\).
+For minimum part size \(b\), bounded part-average degree on the
+\(b^{r-1}\) scale, and sufficiently small \(j\)-codegrees on the
+\(b^{r-j}\) scales (\(2\le j<r\)), they pack
+\(\ceil{(1-\eps)b}\) disjoint ITs. Their codegrees count edges containing
+a set. Here, in uniformity two, the hypothesis counts common
+\emph{neighbors} and yields a full packing in equal blocks.
+
+\paragraph{Proof outline.}
+Consider a partly colored forest. A star center of color \(c\) can see
+\(d\) vertices of a target block, and each remaining vertex of the block
+can see a separate leaf of color \(c\) outside it. These exterior vertices of color \(c\) may lie in distinct blocks. Assigning colors by a
+matching between vertices and colors in this block then leaves the column
+for \(c\) empty. Even a center with a private target causes difficulty. Divide each
+block of size \(gr\) uniformly into \(g\) bins of size \(r\), independently
+across blocks. Conditional on the center's bin, the expected number of
+its \(d\) leaves in that bin is \(d/g\). When \(gr\) is close to \(d\),
+this is close to the full capacity \(r\), whereas the transversal
+argument inside the bin requires local degree at most a small fraction of \(r\).
+
+Section~\ref{sec:local} proves that blocks of any fixed positive fraction
+of the degree suffice for a single IT once both local degree and
+\(t\)-codegree are small. Section~\ref{sec:bins} produces this local
+degree condition while retaining exactly the same number of vertices
+from each block in each bin. The difficult case is a vertex that sends
+a few neighbors to each of many blocks. Repairs made for other vertices
+could move many of these neighbors into its own bin at once. We control
+this effect before fixing any strong colors. Section~\ref{sec:packing}
+then obtains a full packing by rerouting one color class at a time.
+
+\section{Transversals in locally sparse partitions}\label{sec:local}
+The empty partition has the empty coloring and transversal. We disregard edges
+internal to a block when looking for either object. Deleting them preserves both degree bounds. Write
+\(N_B(v)=N(v)\cap B\). A vertex with \(d_B(v)\ge hd\) will be called a
+\emph{source at level \(h\)} into \(B\).
+
+\begin{sourcelemma}
+Let \(d>0\), \(0<h\le1\), \(|B|\le3d\), and
+\(\lambda_t(G)\le(h/6)^t d\). Fewer than \(M_h=\ceil{6t/h}\)
+vertices are sources at level \(h\) into \(B\). If \(\Delta(G)\le d\)
+and the targets \(B\) are disjoint, joining vertices with a common
+target at this level gives a graph of maximum degree at most \(M_h/h\).
+\end{sourcelemma}
+\begin{proof}
+Suppose there are \(M\ge 6t/h\) sources. Retain \(\ceil{hd}\) neighbors
+per source in \(B\). For \(n=|B|>0\) the mean \(x\) of their
+multiplicities on \(B\) is at least \(Mhd/n\ge2t\). With the convention
+\(\binom jt=0\) for \(0\le j<t\), the forward differences of
+\(j\mapsto\binom jt\) are \(\binom j{t-1}\) and are nondecreasing.
+Moving a unit from a larger entry to a smaller one differing by at least
+two cannot increase the sum of the binomials. Balancing therefore gives
+a lower bound \(n\binom{\floor{x}}t\). Each falling-product factor is at
+least \(x-t\ge x/2\). Counting a point of \(B\) together with \(t\)
+sources retaining it gives
+\[
+ \frac{M^t h^t d}{2^t3^{t-1}t!}
+ \ \le\ \frac{n(x/2)^t}{t!}
+ \ \le\ \binom Mt\lambda_t(G)
+ \ \le\ \frac{M^t h^t d}{6^t t!}.
+\]
+The first expression is three times the last. The empty target has no
+source. A vertex is a source into at most \(1/h\) disjoint targets, which
+proves the degree assertion.
+\end{proof}
+
+\subsection{Probability estimates}
+We record the estimates in the form used below. For independent bits
+\(I_j\) and weights \(0\le w_j\le A\), write \(X=\sum_j w_j I_j\),
+\(\mu=\EE X\). Convexity on \([0,A]\) and \(1+u\le e^u\) give, for real \(z\),
+\[
+ \EE e^{zX/A}\le \exp\big((e^z-1)\mu/A\big).
+\]
+For \(0<\delta\le1\), exponential Markov with
+\(z=\log(1+\delta)\) or \(z=\log(1-\delta)\) gives upper and lower
+relative tail bounds \(\exp(-\delta^2\mu/(3A))\) and
+\(\exp(-\delta^2\mu/(2A))\), respectively (use a limit at \(\delta=1\)).
+Indeed, integrating \(\log(1+u)\ge u-u^2/2\) and
+\(-\log(1-u)\ge u\) gives the two exponents. For an upper tail one may
+replace \(\mu\) by an upper bound throughout. If \(X\) is a sum of
+independent indicators, counting subsets of \(j\) successes gives
+\(\PP(X\ge j)\le \mu^j/j!\le(e\mu/j)^j\), where integration of
+\(\log x\) from 1 to \(j\) gives the factorial bound.
+
+We also use the symmetric local lemma of Erd\H{o}s and Lov\'asz
+\cite{el}. Suppose finitely many events have probability at most \(p\),
+and each is independent of the collection outside its neighborhood in a
+dependency graph of maximum degree \(L\). If \(ep(L+1)\le1\), there is
+positive probability that none occur. To see this, the case \(L=0\)
+follows by independence. Otherwise set \(u=1/(L+1)\). We have
+\(p\le u(1-u)^L\) by \((1+1/L)^L\le e\). Induct on the number of events
+conditioned to be absent to bound the conditional probability of any
+remaining event by \(u\). In the conditioning set separate the neighbors
+from the nonneighbors. Given absence of the latter, the numerator for
+the event and absence of the former is at most \(p\). If there are \(j>0\)
+neighbors, their successive conditional avoidance probabilities in the
+denominator are at least \(1-u\) by the shorter conditionings. If
+\(j=0\) use independence directly. These bounds also ensure positivity
+of every conditioning used, by the product rule. A final product of
+avoidance probabilities proves the assertion. All dependency graphs
+below join tests sharing an independent random variable.
+
+\subsection{A finite number of rounds for a matching cover}
+A \emph{matching cover} is a graph \(H\) partitioned into disjoint
+independent sets, called lists, with a matching (possibly empty) between
+any two lists. Degrees and common neighborhoods are taken in \(H\).
+\begin{coverlemma}[Sparse matching-cover IT lemma]
+For fixed integers \(t,s\ge2\) and \(\beta>0\), there is \(D_0\) such
+that a matching cover with \(\Delta(H)\le D\), \(\lambda_t(H)\le s-1\)
+and all lists of size at least \(\beta D\) has an independent transversal
+whenever the integer \(D\ge D_0\).
+\end{coverlemma}
+\begin{proof}
+Put \(b_*=\min(\beta,1)/2\), \(c=10^{-3}\), \(\tau=cb_*/100\), and trim
+initially to common length \(\ell=\ceil{b_*D}\). We shall increase
+\(\ell/D\) by a fixed factor in each round with \(b_*D\le\ell<8D\).
+Throughout a round \(D\) is an upper bound on the current degree.
+
+\smallskip\noindent\emph{Choosing and retaining vertices.}
+For each real choice \(y\) enlarge \(N_H(y)\) to a set \(N^+(y)\)
+of size \(D\) with private dummy vertices. Activate all real and dummy
+vertices independently with probability \(p=c/D\), and write
+\(k_0=(1-p)^D\). In each list containing an active real vertex with no
+active real neighbor, select one such vertex. The selected vertices form
+a partial IT. Delete their lists. From the other lists retain only choices
+for which \(N^+(y)\) contains no activation. Every retained choice has
+no selected neighbor. In a given list the sets \(N^+(y)\) are disjoint, since
+a shared real neighbor would have two edges into that list. Before deleting
+selected lists the number retained by this test thus has distribution
+\(\mathrm{Bin}(\ell,k_0)\). Since \(k_0\ge1-c\), the probability that
+fewer than \((k_0-\tau)\ell\) pass is \(\exp(-\Omega_\beta(D))\).
+
+\smallskip\noindent\emph{Counting surviving neighbors.}
+Fix a real \(x\), write \(N=N_H(x)\), and let \(L_y\) be the list of
+\(y\in N\). These lists are pairwise distinct. Set \(S=\bigcup_{y\in N}L_y\).
+The residual degree of \(x\), if retained, is at most \(U+Z\), where
+\[
+ \begin{aligned}
+ U&=\sum_{y\in N}\one\{N^+(y)\cup L_y\text{ contains no activation}\},\\
+ Z&=|\{u\in S:u\text{ is active and has an active real neighbor}\}|.
+ \end{aligned}
+\]
+A surviving neighbor in a list with no activation contributes to \(U\).
+In any other surviving list each active choice has an active real
+neighbor, since the list was unselected. Charge one such choice to that
+list. Distinct lists receive distinct charges.
+
+To bound \(Z\), cut the real vertices independently into left and right
+with equal probabilities. Let \(Z'\) count active left choices of \(S\)
+with an active right neighbor. Conditional on the activations, designate
+one witness for each of the \(Z\) choices. Each oriented pair crosses in
+the required direction with probability \(1/4\). Thus \(\EE(Z'\mid
+\text{activations})\ge Z/4\) and \(0\le Z'\le Z\). For \(Z>0\),
+these two inequalities imply
+\(\PP(Z'\ge Z/8\mid\text{activations})\ge1/7\).
+For a fixed cut expose the right activations. The number of eligible
+left choices is at most
+\[
+ W=\sum_{w\ {\rm right}} d_{S\cap{\rm left}}(w)\one\{w\text{ active}\}.
+\]
+Each weight is at most \(D\), and their sum is at most
+\(D|S|\le\ell D^2\). Consequently \(\EE W\le c\ell D\), and
+\(\PP(W>2c\ell D)\le\exp(-c\ell/3)\).
+On \(W\le2c\ell D\), the unexposed left bits give \(Z'\) a binomial
+distribution of mean at most \(2c^2\ell\), conditional on the right
+bits. The probability of exceeding \(4c^2\ell\) is at most
+\(\exp(-2c^2\ell/3)\). Averaging over cuts and using the factor 7
+shows that \(Z\le32c^2\ell\) except with probability
+\(\exp(-\Omega_\beta(D))\).
+
+\smallskip\noindent\emph{A bound on repeated uses of a bit.}
+Put \(\nu=1/(2t)\) and \(h=D^{-\nu}\). Since
+\((h/6)^tD=D^{1/2}/6^t\ge s-1\) eventually, the source bound applied
+to \(N\) gives at most \(M_h=O_t(D^\nu)\) real vertices with at least
+\(D^{1-\nu}\) neighbors there. Ignore the activation bits of all these
+vertices in the inactivity tests defining \(U\). Write \(J_y\) for the
+relaxed indicators, so \(\bar U=\sum_{y\in N}J_y\) dominates \(U\). The sets \(N^+(y)\) and
+\(L_y\) are disjoint. At least \(D+\ell-M_h\) bits therefore remain in
+each test. Since \(pM_h=o(1)\), uniformly for \(\ell<8D\),
+\[
+        \EE\bar U\le D k_0(1-p)^\ell(1-p)^{-M_h}
+                    \le D k_0(1-p)^\ell+o(D).
+\]
+Every remaining real bit occurs in fewer than \(D^{1-\nu}\)
+neighborhoods and in at most one \(L_y\). A dummy occurs only once.
+Thus each bit is read by at most \(m=\ceil{2D^{1-\nu}}\) tests.
+
+For completeness, if nonnegative functions \(f_j\) of independent bits
+use each bit at most \(m\) times, then
+\(\EE\prod_j f_j^{1/m}\le\prod_j(\EE f_j)^{1/m}\).
+Integrate one bit, fixing all others. Pull out the constant factors and
+pad the at most \(m\) remaining factors with ones. H\"older with all
+exponents \(m\) bounds the integral by the product of the \(m\)th
+roots of the individual integrals of the \(f_j\). This step itself
+follows by dividing each \(f_j\) by its one-bit mean and applying the
+arithmetic--geometric mean inequality pointwise. A zero mean makes the
+product zero. Repeat with the functions already integrated in the first
+bit. Independence preserves the laws of the remaining bits, and no
+new dependency is introduced. In particular for \(z>0\),
+\[
+ \EE e^{z\bar U/m}\le\prod_y(\EE e^{zJ_y})^{1/m}
+       \le \exp\big((e^z-1)\EE\bar U/m\big).
+\]
+For \(0<z\le1\), \(e^z-1\le z+z^2\). Since \(\EE\bar U\le D\),
+taking \(z=\tau/2\) bounds the tail above \(\EE\bar U+\tau D\) by
+\(\exp(-\tau^2D/(4m))\). Absorbing the \(o(D)\) term into a further
+\(\tau D\) gives \(U\le [k_0(1-p)^\ell+2\tau]D\) except with probability
+\(\exp(-\Omega_{\beta,t}(D^\nu))\).
+
+\smallskip\noindent\emph{Simultaneous contraction.}
+As \(u=c\ell/D\le8c<1\), we have
+\((1-p)^\ell\le e^{-u}\le1-u/2\), using \(e^u\ge1+u\). Since \((1-c)/2-32c-2/100>1/4\), the upper bounds on \(U+Z\) give
+\[
+ \begin{aligned}
+ k_0(1-p)^\ell+32c^2\ell/D+2\tau
+ &\le k_0-c(\ell/D)(k_0/2-32c)+2\tau\\
+ &\le k_0-cb_*/4 .
+ \end{aligned}
+\]
+For dependency counts only, attach each dummy to its owner and
+complete each real list to a clique. This metric graph has degree at
+most \(D+\ell\le9D\). All bits of a list test or a test for \(U,Z\)
+lie within distance three of its anchor (for \(Z\), pass from \(x\)
+to \(y\), across \(L_y\), then to a real neighbor). The cut has been
+averaged out. There are at most three tests at an anchor, using one
+representative per list. Thus a test has at most \(3(10D)^7\) dependent
+tests, while each failure probability decays faster than any fixed
+inverse power of \(D\). The local lemma fixes a successful round.
+
+With the selected choices set aside, trim every surviving list and use
+the new bounds
+\[
+ D'=\ceil{(k_0-cb_*/4)D},\qquad
+ \ell'=\floor{(k_0-\tau)\ell}.
+\]
+The surviving cover inherits the matching and codegree conditions.
+For \(1/D,1/\ell\le\tau\) we have \(D'\ge0.99D\) and
+\[
+ \frac{\ell'}{D'}\ge
+ \frac{k_0-2\tau}{k_0-24\tau}\,\frac{\ell}{D}
+ \ge(1+\tau)\frac{\ell}{D}.
+\]
+Here \(cb_*/4=25\tau\), and the denominator is positive and at most
+one. After at most \(\ceil{\log(8/b_*)/\log(1+\tau)}\) rounds, either
+no lists remain or \(\ell\ge8D\). This number depends only on \(\beta\), so
+the initial \(D_0\) can keep \(D\) above every threshold throughout, by
+the factor \(0.99\) per round. Finally choose one vertex uniformly and
+independently from each remaining list. A conflict edge is chosen with
+probability \(1/\ell^2\) and shares a list with at most \(2\ell D\)
+edges. For \(\ell\ge8D,\ D\ge1\),
+\(e(2\ell D+1)/\ell^2\le 3(1/4+1/64)<1\). The local lemma completes
+the transversal because earlier selected vertices have no neighbors among
+later choices.
+\end{proof}
+
+Anderson, Bernshteyn and Dhawan \cite[Theorem 1.6]{abd} proved a
+stronger matching-cover theorem. For fixed forbidden biclique sizes,
+\(O(D/\log D)\) choices per list suffice, with both the maximum degree
+and the forbidden subgraph measured in the cover. Lemma~1a supplies a
+self-contained proof at the linear list sizes used here.
+
+\subsection{From small relative degrees to a matching cover}
+After an edge is restored, only a small fraction of each block may be
+available for exchanging colors. We need an IT theorem that can use
+this fraction even when it is much less than one half of the degree.
+
+\begin{locallemma}[Linear-fraction IT lemma]
+For fixed \(t\ge2\) and \(0<\alpha\le1/2\), there exist \(\gamma>0\)
+and \(d_0\) such that a partition of a graph \(H\) with \(d\ge d_0\)
+has an independent transversal if
+\begin{equation}
+ \Delta(H)\le d,\quad \max_{u,B}d_B(u)\le\gamma d,\quad
+ \lambda_t(H)\le\gamma d,\quad \min_B |B|\ge\alpha d .
+ \label{eq:local}
+\end{equation}
+\end{locallemma}
+\begin{proof}
+Set \(P=100(t+1)\). Choose a large constant \(D_*\) in terms of
+\(t,\alpha\), as specified below, and take
+\(\gamma=\min\{1/D_*,\alpha/4\}\), \(d_0=2D_*\). Trim blocks to
+\(\ceil{\alpha d}\). At scales \(x=d,d/2,\ldots\) with \(x\ge2D_*\),
+sample every current vertex independently with probability \(1/2\)
+and pass to the induced graph at scale \(x/2\). At each step test the
+current blocks, neighborhoods, sets \(N_B(u)\), and common neighborhoods
+of \(t\) distinct vertices. For a tested set of size \(m\), require its
+sampled size to be at most
+\[
+       \max\{(1+x^{-1/10})m/2,\ x^{1/3}\}.
+\]
+For a block require also at least \((1-x^{-1/10})m/2\). These tests
+are imposed even for centers that may subsequently disappear.
+
+With \(\delta=x^{-1/10}\), if \((1+\delta)m/2\ge x^{1/3}\), the upper
+failure probability is \(\exp(-\Omega(x^{2/15}))\). In the other case
+use \(x^{1/3}/(1+\delta)\) as an upper bound for the mean and the same
+relative deviation. For a block of size \(m\ge\alpha x/2\) the lower
+tail is \(\exp(-\Omega(\alpha x^{4/5}))\).
+Here and below empty upper tests may be discarded.
+
+We detail the induction that permits these tests at arbitrary order.
+Over any segment of the scales the products of \(1+x^{-1/10}\) and
+\(1-x^{-1/10}\) lie between \(1/2\) and 2 for large \(D_*\). Indeed the sum of the errors is at most
+\(D_*^{-1/10}/(1-2^{-1/10})\), and products are controlled by
+\(1+u\le e^u\) and \(\prod(1-u)\ge1-\sum u\) for \(0\le u\le1\).
+A cutoff \(y^{1/3}\) first used at scale \(y/2\) propagates to a
+bound at most \(2(2x/y)y^{1/3}\le4x^{1/3}\) at scale \(x\le y/2\).
+As the recursion takes a maximum, one uses the most recent cutoff, or
+the original bound if no cutoff occurs. Thus successful earlier
+steps give block sizes between \(\alpha x/2\) and \(3x\) (allowing the
+initial ceiling), and degrees at most \(2x\).
+
+Complete current blocks to cliques just to measure distances. A
+radius-\(j\) ball has at most \((6x)^{j+1}\) vertices, since the
+augmented degree is at most \(5x\). An event is anchored at a block
+representative, its center, or a member of its defining tuple. Its bits
+lie within radius three. At a center there are at most \(2x\) nonempty
+block intersections. The other members of a tuple with a common neighbor
+all lie in its anchor's radius-two ball. This gives at most
+\((6x)^{3t+4}\) tests per anchor, also allowing two tails for blocks.
+A shared bit implies anchor distance at most six, so the dependency
+degree is at most \((6x)^{3t+12}\). The displayed tail bounds are less
+than \(x^{-P}\) for large \(D_*\), and \(e x^{-P}((6x)^{3t+12}+1)<1\).
+We may fix each sample before starting the next. The bounds on degree
+and block size used at a step thus hold for its input.
+
+At the stopping scale \(D_*\le x<2D_*\), the initial local-degree
+and codegree bounds propagate to at most \(2\gamma x\le4\) in the
+absence of a cutoff. With cutoffs the bounds are at most \(4x^{1/3}\).
+Use \(5x^{1/3}\) for both. Now sample independently with
+\(p=x^{-9/10}\), write \(D_1=xp=x^{1/10}\), and take \(C_1=10P\).
+Require block sizes at least \(\alpha D_1/4\) and degrees at most
+\(3D_1\). Their respective means are at least \(\alpha D_1/2\) and
+at most \(2D_1\), giving failure \(\exp(-\Omega_\alpha(D_1))\).
+For local degrees and \(t\)-codegrees require the upper bound \(C_1\).
+Each failure probability is at most \((5e x^{1/3}p/C_1)^{C_1}\).
+
+For each block \(B\), also forbid a family of \(C_1\) vertex-disjoint
+sampled triples \(u,z,w\), where \(u,w\in B\) are distinct neighbors
+of \(z\notin B\). There are at most \(3x\cdot2x\cdot5x^{1/3}\)
+ordered triples, by choosing \(u,z,w\) in order. A disjoint family
+uses \(3C_1\) independent bits. The union bound is at most
+\((30x^{7/3}p^3)^{C_1}\). The powers of \(x\) inside the two polynomial
+tail bounds are \(-17/30\) and \(-11/30\), respectively. All failure
+probabilities are at most \(x^{-P}\) for large \(D_*\). Triple tests
+use bits within distance two of a block representative, so the same
+dependency bound and local lemma fix this sample as well.
+
+In each sampled block choose a maximal vertex-disjoint family of its
+triples. Delete from that block the endpoints and all sampled block
+neighbors of the centers in this family, at most \(C_1(C_1+2)\) vertices.
+Every triple of the block either meets a chosen endpoint or shares a
+center with a chosen triple, by maximality and the distinct roles of
+vertices inside and outside the block. In both cases it loses an
+endpoint. Thus the remaining local degree is at most one, and further
+deletions in other blocks preserve this. Between two remaining blocks
+the edges consequently form a matching. The \(t\)-codegree is still at
+most \(C_1\), the degree is at most \(D=\ceil{3D_1}\), and each list
+has at least \(\alpha D_1/8\ge(\alpha/40)D\) vertices once \(D_1\)
+is large. Apply Lemma~1a with \(s=C_1+1\), \(\beta=\alpha/40\).
+Its threshold, the constant loss from deletion, and all earlier
+requirements hold for all \(x\ge D_*\) by increasing \(D_*\) before
+choosing \(\gamma\).
+\end{proof}
+
+\clearpage
+\section{Balanced localization}\label{sec:bins}
+Each bin gets the same palette in every block and must therefore
+receive exactly \(r\) vertices from each. A source sending most of its
+degree into one block can force many of its neighbors to move. A vertex
+with a few neighbors in each of many blocks may feel the combined effect.
+We restrict each packet of vertices to a small set of labels, its menu.
+Small menu intersections limit the number of bins a source can threaten.
+A bound on the weight of a packet controls the effect of its members
+acting together.
+
+\begin{localization}
+Fix \(t\ge2\), \(0<a\le1/4\) and \(0<\gamma\le a/16\).
+There are \(\kappa>0\) and an integer \(q\) such that the following holds
+for all sufficiently large \(d\). With \(g=q\floor{\sqrt d/q}\),
+\(r=\ceil{(1+a)d/g}\), and \(k=gr\), the scales satisfy
+\begin{equation}
+ (1+a)d\le k<(1+a)d+g\le(1+2a)d,\qquad
+ d/g\le r/(1+a)\le(1-a/2)r .
+ \label{eq:scales}
+\end{equation}
+If \(\Delta(G)\le d,\ \lambda_t(G)\le\kappa d\), and all blocks have
+size \(k\), one can label the vertices with \(g\) bins so that every
+block has exactly \(r\) vertices in each bin, and the graph in each bin
+(after deleting edges internal to blocks) satisfies
+\begin{equation}
+  \Delta_{\rm bin}\le(1-a/3)r,\qquad
+  \max_{v,B}d_B^{\rm bin}(v)\le\gamma r,\qquad
+  \lambda_t^{\rm bin}\le\gamma r .
+  \label{eq:bin}
+\end{equation}
+\end{localization}
+Indeed \(g\sim\sqrt d\) for fixed \(q\), and \(1/(1+a)\le1-a/2\)
+for \(0<a\le1\), giving \eqref{eq:scales}. In \eqref{eq:bin} each bin
+inherits its blocks by intersection. The coloring application takes
+\(\gamma\) from \eqref{eq:local} at \(\alpha=a/8\), decreased to at most
+\(a/16\).
+
+\subsection{Parameters and fixed partitions}
+Use \(P=100(t+1)\) and set
+\[
+ \begin{gathered}
+ c_0=12,\quad \xi=\min(\gamma,a)/100,\quad
+ b=\ceil{10(c_0+2)/a},\qquad
+ \theta=\min\{1/2,\gamma/(10b)\},\\
+ w=\xi/(16b),\qquad \ell=4P+10,\qquad \eta=\theta w/(8\ell).
+ \end{gathered}
+\]
+A source into \(B\) is \emph{heavy} if \(d_B(z)\ge\theta d\), and
+\emph{medium} if \(d_B(z)\ge\eta d\). Every heavy source is medium.
+Join two vertices in \(J\) if both are medium into a common block.
+Write \(D_J=\ceil{M_\eta/\eta}\). Choose \(q\) to be the least multiple
+of \(b\) strictly greater than \(8(c_0M_\theta+D_J b/\eta+P+1)\), and let
+\begin{equation}
+       \kappa=\min\{(\eta/(6q))^t,\ \gamma/(4q)\}.
+       \label{eq:kappa}
+\end{equation}
+The source bound applies at all levels \(h\ge\eta/q\) used below,
+since the targets have size at most \(3d\). In particular
+\(\Delta(J)\le D_J\). All constants in this construction are
+independent of \(d\) and the number of blocks.
+
+In each block \(B\) divide the \(g\) labels into menus of size \(q\),
+and each menu into repair groups of size \(b\). Let \(I_B(i)\) be the
+repair group containing label \(i\). Choose the menus so that menus of
+blocks joined by a graph edge meet in at most \(c_0\) labels. To do so,
+process blocks in any order, trying a uniform permutation of the \(g\)
+labels for the next division. For a fixed earlier menu and one new menu
+position, the probability of an intersection of size at least \(c_0+1\)
+is bounded by
+\(\binom q{c_0+1}(q/g)^{c_0+1}\). Indeed a prescribed subset of that
+size has containment probability at most \((q/g)^{c_0+1}\) by sampling
+without replacement. There are at most \(kd\) earlier adjacent blocks
+and at most \(g^2\) position pairs per block pair. The resulting bound
+is \(O(d^{-7/2})<1\), so each successive choice is possible. Repair
+groups inside the chosen menus may be arbitrary.
+
+Independently of this design, divide the vertices of each block into
+packets of size \(q\), using \(q\mid k\). We require that \(J\) has no
+internal packet edge and at most one edge between any two packets. To
+formulate a second requirement, put
+\[
+ A_z(v)=\sum_{\substack{B:\ d_B(z)\ge\theta d\\0<d_B(v)<\eta d}}d_B(v).
+\]
+We require for every \(v\) and every packet \(Q\) that
+\begin{equation}
+              \sum_{z\in Q}A_z(v)\le 2\eta d/\theta .
+              \label{eq:weight}
+\end{equation}
+The weight measures the total degree of \(v\) into targets that \(z\)
+might cause to be repaired. The vertices of a packet will receive the
+same menu, so it is the sum in \eqref{eq:weight} that matters. A separate bound for each member would lose a factor of
+\(q\), which is chosen only after \(\eta\).
+
+Forbid the pair \(z,z'\) in a graph \(F_0\) if for some \(v\) both
+weights exceed \(\eta d/(q\theta)\). For fixed \(v\), summing first over
+targets gives \(\sum_z A_z(v)\le M_\theta d\), so at most
+\(M_\theta q\theta/\eta\) vertices exceed this cutoff. For fixed \(z\),
+its at most \(1/\theta\) heavy targets include one with
+\(d_B(v)>(\eta/q)d\) for every witness \(v\). There are at most
+\(M_{\eta/q}/\theta\) such witnesses. These two bounds give
+\(\Delta(F_0)=O(1)\). An \(F_0\)-independent packet has, for any \(v\),
+at most one weight above the cutoff, and that weight is at most
+\(\eta d/\theta\). Adding the other \(q-1\) weights proves \eqref{eq:weight}.
+
+Start from any division into packets. Let \(F=F_0\cup J^2\), where
+\(J^2\) joins distinct vertices at distance at most two in \(J\).
+In the current graph on packets, join distinct packets whenever an
+\(F\)-edge goes between them. Its degree is at most \(q\Delta(F)=O(1)\).
+If \(x\) is incident to an internal forbidden edge in \(Q\), exchange it
+with any vertex \(y\) in a packet \(R\) of the same block at packet
+distance greater than three from \(Q\) (infinite distance is allowed).
+Such \(R\) exists since \(k/q\) tends to infinity. The exchange creates
+no internal forbidden edge and removes at least one. Repeat until every
+packet is \(F\)-independent.
+
+If a packet pair has multiple \(J\)-edges, apply the same exchange to
+an endpoint \(x\) of one of them, preserving internal independence.
+The \(J\)-neighbors of \(x\) occur in distinct packets by
+\(J^2\)-independence, as do those of \(y\). A neighbor packet of \(x\)
+had no edge to \(R\), because such an edge would give a packet walk
+from \(Q\) to \(R\) of length two. The corresponding assertion holds
+for \(y\), and the two collections of neighbor packets are disjoint.
+Each transferred edge thus creates multiplicity one where there was
+none. The sum over packet pairs of the positive excess over multiplicity
+one strictly decreases. This yields both required packet properties.
+
+\subsection{Primary labels}
+For each block independently, assign to its \(k/q\) packets a uniform
+permutation of the multiset containing \(r\) copies of each of its \(g/q\)
+menus. Denote the assigned menu by \(S_Q\), and put \(S_z=S_Q\) for
+\(z\in Q\). In each packet use an independent uniform bijection onto
+its menu to give the vertices their primary labels \(i_0(z)\). Each
+label has exactly \(r\) primary occupants in every block.
+
+Call a \(J\)-edge \(xy\) \emph{close} if for some common medium target
+\(B\), both \(S_x\) and \(S_y\) meet the same repair group of \(B\).
+Flag both ends of every close edge, and mark each packet containing a
+flag. Membership of a vertex in a marked packet always refers to this
+original division into packets.
+
+\Needspace{4\baselineskip}
+We shall fix primary labels satisfying six estimates.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item For each \(v,i\), at most \(d/g+\xi r\) neighbors of \(v\) have
+primary label \(i\).
+\item For each \(v,B,i\), at most \(b d_B(v)/g+\xi r\) neighbors of
+\(v\) in \(B\) have primary label in \(I_B(i)\).
+\item For each \(t\)-set \(T\) and label \(i\), at most \(q\kappa d/g+\xi r\)
+vertices in \(N(T)\) have a menu containing \(i\).
+\item Every packet has fewer than \(q/2\) flagged vertices.
+\item For \(U=N(v)\) or \(U=B\), and for every \(i\), at most \(\xi r\)
+vertices of \(U\) belong to marked packets whose menus contain \(i\).
+\item Fix \(v,i\). Call \(B\) hit if the original menu of some heavy
+source into \(B\) meets \(I_B(i)\). Then
+\begin{equation}
+ \sum_{\substack{B\ {\rm hit}\\0<d_B(v)<\eta d}}
+ \big|\{u\in N_B(v):i_0(u)\in I_B(i)\}\big|\le\xi r .
+ \label{eq:imports}
+\end{equation}
+\end{enumerate}
+
+\paragraph{Concentration within one prescribed menu per block.}
+For (i)--(iii), let \(X\) count vertices whose primary labels belong to
+a specified subset of one prescribed menu per participating block (use
+the whole menu to count menu membership). Write \(\mu=\EE X\).
+For \(z>0\) we claim
+\begin{equation}
+                \EE e^{zX}\le
+                \exp\big((e^{zq}-1)\mu/q\big).
+                \label{eq:menu-mgf}
+\end{equation}
+In a block with \(n=k/q\) packets, \(j\) specified packets all receive
+this menu with probability \((r)_j/(n)_j\le(r/n)^j\), where the
+subscript denotes a falling factorial and the probability is zero for
+\(j>r\). Let \(X_Q\) be the contribution of \(Q\) and
+\(Y_Q=e^{zX_Q}-1\). Expand \(\prod_Q(1+Y_Q)\). In each monomial the
+participating packets must all get their prescribed menus, and given
+these hits their internal bijections are independent with the correct
+individual conditional laws. Nonnegativity and independence across
+blocks bound the expected monomial by the product of the \(\EE Y_Q\).
+Finally \(0\le X_Q\le q\), so
+\(\EE Y_Q\le(e^{zq}-1)\EE X_Q/q\) by convexity. Multiplication proves
+\eqref{eq:menu-mgf}. If \(\mu\le Kr\), a fixed positive excess
+\(\delta r\) has probability \(\exp(-\Omega_{K,q,\delta}(r))\) by taking
+\(0<zq\le1\) with \(zqK\le\delta/2\) and using
+\(e^{zq}\le1+zq+(zq)^2\). The three marginal probabilities are
+\(1/g,b/g,q/g\), respectively. Thus the means are bounded by the first
+terms of (i)--(iii), all \(O(r)\), giving the required tails.
+
+\paragraph{Flags and marked packets.}
+While exposing \(O(\log d)\) distinct packets successively, the conditional
+probability of one prescribed menu at the next packet is at most
+\(r/(k/q-O(\log d))\le2q/g\). This includes exposures in a previously
+visited block. Once the first endpoint menu of a particular \(J\)-edge
+is known, there are at most \(qb/\eta\) menus at the other endpoint
+that could make the edge close. Indeed there are at most \(1/\eta\)
+shared targets, and at each such target at most \(qb\) labels in repair
+groups met by the first menu. Each label specifies one menu of the
+second endpoint's block.
+
+If (iv) fails, at least \(\ceil{q/2}\) distinct packets witness close
+edges incident with the offending packet. This uses both the absence of
+internal \(J\)-edges and the single-edge condition between packets.
+The center packet has at most \(qD_J\) neighbor packets. After specifying
+the witnesses, expose the center and then their menus. Since
+\(g\sim\sqrt d\) and \(q>8(P+1)\), the failure probability is at most
+\[
+        2^{qD_J}\big(2q^2b/(\eta g)\big)^{\ceil{q/2}}\le d^{-P}
+           \qquad\text{for all sufficiently large }d.
+\]
+
+For (v), orient packet edges out of packets meeting \(U\). There are
+at most \(|U|qD_J=O(d)\) such possibilities. On a specified family of
+\(h=\ceil{\log d}\) oriented edges with \(2h\) distinct packets, require
+that each tail menu contain \(i\) and each edge be close. For each
+tail there is only one possible menu. Successively exposing tail and head
+for each edge gives joint probability at most \((C/g^2)^h\), where
+\(C=4q^3b/\eta\). A failure of (v) yields more than \(\xi r/q\) distinct
+marked tails. Choose a close witness out of each. On selecting one
+edge, at most \(2+2qD_J\) of the tails lose their witness because
+they or their witnesses meet an endpoint. Since \(r\) has order
+\(\sqrt d\), one can greedily find \(h\) disjoint witness edges.
+Counting unordered families of oriented edges bounds the failure
+probability by
+\[
+            \frac{(O(d)C/g^2)^h}{h!}\le d^{-P}.
+\]
+Here \(d/g^2\) stays bounded and \(\log(h!)\ge h\log h-h\).
+
+\paragraph{Imports from light targets.}
+Write \(X\) for the left side of \eqref{eq:imports}. A packet determining
+a hit can belong to a block whose own primary data are counted elsewhere
+in \(X\). To separate these roles, cut \emph{blocks} independently left
+or right with equal probabilities. Let \(X'\) count right-side blocks
+hit by a heavy source on the left, with the same weights as in \(X\).
+Conditional on all primary data, designate one witness per hit block.
+Its own block differs from its target because internal edges were deleted.
+The witness is left and the target right with probability \(1/4\).
+As in Lemma~1a, \(\EE(X'\mid\text{data})\ge X/4\), \(X'\le X\), and
+for \(X>0\) the conditional probability of \(X'\ge X/8\) is at least
+\(1/7\).
+
+Fix a cut. For a left packet \(Q\), put \(a_Q=\sum_{z\in Q}A_z(v)\).
+Let \(E_Q\) mean that \(S_Q\) meets \(I_B(i)\) for at least one light
+right target of \(v\) into which a member of \(Q\) is heavy. Here
+\emph{light} means \(0<d_B(v)<\eta d\). The sum of \(d_B(v)\) over
+all such right targets hit from the left is at most
+\(Y=\sum_{Q\ {\rm left}}a_Q\one_{E_Q}\). At most \(q/\theta\) targets
+per packet can be relevant, so at most \(bq/\theta\) menus can realize
+its event. For \(\ell\) distinct packets the joint probability of their
+events is at most \((2bq^2/(\theta g))^\ell\), by the successive exposure
+bound. Also \(\sum_Q a_Q\le M_\theta d\), and by \eqref{eq:weight}
+\[
+             \max_Q a_Q\le 2\eta d/\theta=wd/(4\ell).
+\]
+If \(Y\ge wd\), after deleting any \(j<\ell\) active weights the remaining
+sum is at least \(wd/2\). Extending ordered prefixes one index at a time
+shows that the sum of products of \(\ell\) distinct ordered active
+weights is at least \((wd/2)^\ell\). Its expectation is at most
+\((\sum_Qa_Q)^\ell(2bq^2/(\theta g))^\ell\). Therefore
+\[
+          \PP(Y\ge wd)\le
+          \left(\frac{2M_\theta}{w}\frac{2bq^2}{\theta g}\right)^\ell .
+\]
+Given left menus with \(Y<wd\), the contributing right blocks are fixed,
+and their variables have their original independent block laws. Thus
+\(\EE(X'\mid\text{left})\le bwd/g\le\xi r/16\). Equation
+\eqref{eq:menu-mgf} bounds the conditional probability of \(X'\ge\xi r/8\)
+by \(\exp(-\Omega(r))\). Multiplying the sum of the two bounds by 7
+gives \(\PP(X>\xi r)\le d^{-P}\) eventually since \(\ell=4P+10\).
+The cut is used only to estimate this one event.
+
+\paragraph{A single favorable labeling.}
+Take all permutations in one block as one variable, independently over
+blocks. Complete blocks to cliques for the metric. The degree is at
+most \(4d\), so a radius-\(j\) ball has at most \((5d)^{j+1}\) vertices
+for large \(d\). A \(J\)-edge spans distance at most three, by passing
+through its common target. Each test uses only blocks entirely within
+distance eight of its anchor. For (v), starting at \(v\) one reaches a
+neighbor, a packet mate, a co-source, and the co-source's entire block.
+For \(U=B\) start instead at a representative of \(B\).
+For (vi) go to a neighbor, across its block, to the heavy source and
+across the source block. For (iv) start at a packet representative.
+The first three tests need only a neighborhood, a target block, or the
+common neighborhood of a tuple. Anchor a nonempty tuple test at its
+least member in any fixed vertex order.
+
+At an anchor allow \(g\le d\) labels, at most \(d\) nonempty target
+intersections for (ii), or at most \(((5d)^3)^{t-1}\) choices for other
+members of a tuple in a radius-two ball. Tests for a block or a packet
+can use its fixed representative. Together these give at most
+\(10(5d)^{3t+5}\) tests per anchor. A shared block variable implies
+anchor distance at most 16. Thus the dependency degree satisfies
+\[
+       L\le 10(5d)^{3t+5}(5d)^{17}=10(5d)^{3t+22}.
+\]
+The exponential tails in (i)--(iii) are also at most \(d^{-P}\).
+Since \(P=100(t+1)>3t+22\), we have
+\(e d^{-P}(L+1)<1\) eventually. The local lemma gives all six estimates
+simultaneously for graphs of any finite order.
+
+\subsection{Fixing flags and filling slots}
+First fix a single label in its menu for each flagged \(x\), in any
+order. Exclude the following labels from \(S_x\).
+\begin{itemize}
+\item Exclude the original menus of heavy sources into \(x\)'s block.
+Each source belongs to an adjacent block, so intersections cost at most
+\(c_0M_\theta\) labels in total.
+\item For each previously fixed \(J\)-neighbor, exclude the repair group
+of its chosen label in each shared medium target. There are at most
+\(D_Jb/\eta\) labels in this union.
+\item Exclude labels already fixed in the packet of \(x\). There are
+fewer than \(q/2\) by (iv).
+\end{itemize}
+The total cost is less than \(q/8+q/2<q\). The \emph{effective menu} of a flag is now its singleton,
+and that of an unflagged vertex is its original menu. Two medium sources
+into the same block cannot have effective menus both meeting the same
+repair group of that block. Otherwise their original menus would have flagged
+both sources, and the later choice would have excluded the earlier group.
+
+In marked packets permute the primary labels to give each flag its fixed
+label, and complete the permutation arbitrarily on the other vertices.
+Call the resulting labels preliminary. There are still \(r\) slots per
+label in each block. Unmarked packets retain their primary assignments.
+
+Now consider the \(br\) preliminary occupants of a group \(I\) in a block
+\(B\). Keep every flag fixed. If no heavy effective menu into \(B\)
+meets \(I\), keep every occupant in place. Otherwise there is a unique
+such heavy source \(z\), by medium-source separation. Its effective menu
+meets \(I\) in at most \(c_0\) labels, by the cross-block menu design.
+Reserve all slots of these threatened labels for nonneighbors of \(z\).
+For any \(i\in I\), (ii) and \eqref{eq:scales} give at least
+\[
+         br-bd/g-\xi r\ \ge\ (ab/2-\xi)r
+\]
+primary nonneighbors of \(z\) in the group. The change to preliminary
+labels loses at most \(\xi r\) of them because all changed occupants come from
+marked packets in \(B\) whose menu contains \(i\), counted by (v).
+For the same reason freezing the flags costs at most another \(\xi r\).
+There are at least \((ab/2-3\xi)r\ge c_0r\) movable nonneighbors, using
+\(ab/2\ge5(c_0+2)\) and \(\xi\le1/100\). Every threatened label has
+all its slots movable, by the first exclusion when fixing flags. Fill
+these slots with distinct movable nonneighbors, then biject the other
+movable vertices to the remaining slots. All changes stay in the original
+menu of each occupant, and every label keeps exactly \(r\) occupants.
+
+To check the degrees, fix a vertex \(v\) and its \emph{final} label
+\(i\). In a heavy target of \(v\) all slots labeled \(i\) were reserved
+for its nonneighbors. In a medium nonheavy target, \(I_B(i)\) was
+untouched in the second stage because a heavy effective menu meeting it would
+contradict separation from \(v\)'s effective menu. Any neighbor in an
+originally marked packet that ends at \(i\) is counted by (v) with
+\(U=N(v)\). Every other neighbor starts the second stage at its primary
+label and stays in that repair group. Such a neighbor either already had
+label \(i\), or was imported from \(I_B(i)\) in a light target. An import
+requires a heavy effective menu meeting this group, so the original menu
+already made the block hit in (vi). Therefore (i), (v), (vi) bound the
+degree by \(d/g+3\xi r\le(1-a/3)r\).
+
+For a nonheavy target, (v) again counts marked neighbors. Unmarked ones must start in \(I_B(i)\). By (ii) their combined
+contribution is at most \(b\theta d/g+2\xi r\le\gamma r\), since
+\(b\theta\le\gamma/10\) and \(\xi\le\gamma/100\). A heavy target
+contributes zero. Finally every common neighbor ending at \(i\) had
+\(i\) in its original menu. Thus (iii) bounds the \(t\)-codegree in the bin
+by \(q\kappa d/g+\xi r\le\gamma r\). This proves \eqref{eq:bin}
+and the balanced localization lemma.
+
+\section{Packing all colors and rounding the block size}\label{sec:packing}
+Give different bins disjoint palettes of \(r\) colors. A color class
+in a bin must meet every block. To restore one deleted edge, we shall
+replace its offending color class by an IT through one end of that edge.
+The displaced colors must also remain legal at all their new positions.
+
+\begin{proof}[Proof of Theorems~\ref{th:strong} and~\ref{th:it}]
+Write \(d\) for the prescribed degree bound (so \(d=\Delta\) in
+Theorem~\ref{th:strong}) and set \(a=\min(1,\eps)/4\), \(\alpha=a/8\).
+Choose \(\gamma\) from \eqref{eq:local}, decreased to at most \(a/16\),
+and choose \(q,\kappa\) by balanced localization. Take \(d_0\) large
+enough that the lemma applies and \(r\) exceeds the threshold in
+\eqref{eq:local} for these \(t,\alpha\).
+
+For the common size \(k=gr\), it suffices to color each localized bin.
+Fix \(r\), the blocks of size \(r\), and the three upper bounds in
+\eqref{eq:bin}. Induct on the number of cross-block edges in the class
+satisfying these bounds with these \emph{fixed parameters}. Deleting
+an edge preserves membership. With no edges, color each block by any
+bijection. Otherwise delete \(xy\) and take an inductive coloring. If
+\(x,y\) have distinct colors, it already works. Suppose both have color
+\(c\). Let \(z_B\) be the old \(c\)-vertex in block \(B\), so
+\(z_{B(x)}=x\), where \(B(x)\) contains \(x\).
+
+In each block other than \(B(x)\), keep as candidates those vertices
+whose old color appears on no neighbor of \(z_B\) in the \emph{full}
+graph of the bin. At most \(\Delta_{\rm bin}\) colors, hence at most
+that many positions, are excluded. Discarding neighbors of \(x\) costs
+at most \(\gamma r\) further positions per block. Each candidate
+part thus has size at least
+\[
+             r-\Delta_{\rm bin}-\gamma r
+                \ge (a/3-\gamma)r\ge\alpha r .
+\]
+The induced candidate graph has maximum degree at most \(r\), local
+degree at most \(\gamma r\), and \(t\)-codegree at most \(\gamma r\).
+Use \eqref{eq:local} with degree parameter \(r\) and adjoin \(x\) to
+the resulting IT. The chosen positions are independent even after the
+edge \(xy\) is restored.
+
+\Needspace{9\baselineskip}
+Transpose the colors at the chosen position and \(z_B\) in every block.
+Coincident positions, including the one in \(B(x)\), keep their color.
+Each block remains rainbow. The new \(c\)-positions are exactly the
+rooted IT. If a changed \(z_B\) receives a color \(c'\ne c\), no
+neighbor had \(c'\) before the swap by candidate selection. Any other
+vertex newly receiving \(c'\) must be another changed old \(c\)-vertex.
+The changed old \(c\)-vertices form an independent set since the sole
+possible old \(c\)-edge was \(xy\) and \(x\) stayed fixed. Thus every displaced color is also
+proper. This proves the edge induction. Using the disjoint palettes
+across bins gives a strong \(k\)-coloring of the full partition.
+
+For larger block sizes, fix the \emph{original} parameter \(d\) and
+consider all graphs with \(\Delta(G)\le d,\ \lambda_t(G)\le\kappa d\).
+Adding isolates and taking subgraphs preserve this class with the same
+\(d\), even when the actual maximum degree decreases. We have proved the
+common-size assertion at \(k\) throughout this class. If it holds at
+\(j\ge k\), trim each block of a \((j+1)\)-partition to \(j\). One
+color class of a strong coloring of this induced instance gives an IT
+in the original partition. Delete just that IT from the \emph{original}
+blocks. The remaining \(j\)-blocks form a second instance in the same
+class, which can be strongly colored by the same induction hypothesis.
+Use a new color on the deleted IT. This proves the assertion for every
+\(j\ge k\), including the padding in the definition of \(\chi_{\str}\).
+
+Finally \(g\le\sqrt d\) and \(\eps-a>0\), so for large \(d\) we have
+\(g+1\le(\eps-a)d\). In particular
+\[
+ k=gr<(1+a)d+g\le\floor{(1+\eps)d}.
+\]
+Thus blocks of size at least \((1+\eps)d\), even of unequal sizes, may
+each be trimmed to \(k\). Any color class in a strong coloring of the
+trimmed graph is an IT of the original partition. This proves both
+theorems, including the common-size assertion at the stated ceiling.
+\end{proof}
+
+\section{Lists and extremal examples}\label{sec:examples}
+\begin{proof}[Proof of Theorem~\ref{th:list}]
+Obtain \(\gamma\) from \eqref{eq:local} with \(\alpha=1/2\). Take
+\(\sigma=\min\{1,\gamma/(t+1)\}\), and take \(d\) sufficiently large
+for \(2d\) to pass the threshold and \(1\le2\gamma d\).
+Trim lists to \(\ceil d\). Form a graph on the choices \((u,c)\) with
+one part per original vertex \(u\). Join \((u,c)\) to \((v,c')\) if
+\(u\ne v\), \(c=c'\), and \(u,v\) are adjacent or in the same original
+block. Its degree is at most \(d+\sigma d\le2d\), and its local degree
+relative to the choice parts is at most one. A nonempty common
+neighborhood of \(t\) distinct choices forces all their colors to agree,
+and hence the \(t\) original vertices to be distinct. Outside their
+at most \(t\) original blocks each common choice must be at an original
+common neighbor, with the prescribed color. There are at most \(\sigma d\)
+such choices.
+Inside those blocks there are at most \(t\sigma d\) choices of that
+color. The \(t\)-codegree is at most \((t+1)\sigma d\le2\gamma d\).
+Every choice part has size at least \((2d)/2\), so applying
+\eqref{eq:local} gives an IT, exactly a proper list coloring of the
+block-completed graph.
+\end{proof}
+
+For arbitrary lists the transposition in Section~\ref{sec:packing}
+would require the chosen position to accept \(c\) and the old
+\(c\)-position to accept its displaced color. Either membership can
+fail. Even a consistent relabeling to a common palette may be
+impossible. For
+\(\{a,b,x\},\ \{b,c,x\},\ \{a,c,x\}\), every pair among the four names
+occurs together in a list. Making all three lists rainbow would require
+four distinct labels. The list theorem uses the actual color names and
+their block multiplicities.
+
+\Needspace{9\baselineskip}
+\paragraph{Sharpness on forests.}
+Let \(G=K_{1,d}\), with \(d\ge1\). For every \(j\le d\), put \(j\) leaves
+in one \(j\)-block of the padded graph and complete the partition
+arbitrarily. All \(j\) colors then occur among neighbors of the center.
+At \(j=d+1\) all vertices fit in a single rainbow block. Even with
+additional isolated vertices one can color the center's block first,
+place its color on a nonneighbor in each other block (each contains at
+most \(d\) of its neighbors), and complete each bijection arbitrarily.
+Hence \(\chi_{\str}(K_{1,d})=d+1\). The same lower bound holds for
+any graph of maximum degree \(d\), by putting \(j\) neighbors of a
+maximum-degree vertex in one block for each \(j\le d\).
+
+For a single IT, take \(d\) disjoint \(d\)-leaf stars, place their
+centers in one block, and make the leaves of each star a separate block.
+Every block has size \(d\). Choosing any center rules out its entire
+leaf block. This forest thus fails both the single-IT and full-packing
+requirements at size \(d\). A lone star at \(d\ge2\) always permits
+a single IT by choosing a noncenter in every block. Forests are
+\(C_4\)-free, hence exclude every \(K_{t,s}\) with \(t,s\ge2\).
+They witness sharp leading coefficients in both theorems.
+
+\paragraph{Dense conflicts.}
+In \(K_{d,d}\), for \(j\le d\) put \(j\) vertices of one side in a
+single block. They use all \(j\) colors, leaving none for the other side.
+For \(d<j<2d\), the canonical padding gives two blocks.
+Put the two sides in distinct blocks and fill each with isolates.
+The sides need disjoint sets of \(d\) colors since each side lies in
+a rainbow block. At \(2d\) one rainbow block suffices. Consequently
+\(\chi_{\str}(K_{d,d})=2d\), an extremal lower bound for the
+unrestricted and triangle-free classes. In this example \(d\)
+vertices can send their entire neighborhood into one target. In
+particular the co-source graph can contain a clique of order \(d\).
+
+Small local degree alone is insufficient in Lemma~1b. Take \(m\)
+disjoint cliques of order \(d+1\), and make \(d+1\) blocks, each with
+one vertex from each clique. The local degree is one, but an IT would
+need \(d+1\) distinct cliques. This is impossible for \(m<d+1\).
+In contrast, the incidence graph of a finite projective plane of order
+\(u\) has degree \(u+1\) and pair codegree at most one. Pairs of points
+determine a line, pairs of lines determine a point, and opposite sides
+have no common neighbor. Corollary~\ref{th:biclique} applies uniformly
+over its partitions as \(u\) grows. The optimal additive error in the
+biclique-free class remains undetermined by these bounds.
+
+\paragraph{Finite verification.}
+The companion Python program checks finite incidence systems, rational
+parameter inequalities and slot repairs with frozen flags. It enumerates
+all activations of a small matching cover and certifies every rounded
+update in two complete nibble sequences. Backtracking checks the small
+graph and list examples. The probability estimates and existence proofs
+for arbitrary graph order are in Sections~\ref{sec:local}--\ref{sec:packing}.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu posed the strong coloring problem under a
+codegree bound, directed the proof strategy, and take responsibility
+for the content of the paper. AI assistants Codex and Antigravity
+contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification.} 05C15, 05C35, 05C70.\\
+\textit{Keywords.} Strong chromatic number, independent transversal,
+common neighborhood, forbidden biclique, list coloring.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{abz} R. Aharoni, E. Berger, and R. Ziv,
+Independent systems of representatives in weighted graphs,
+\emph{Combinatorica} \textbf{27} (2007), no.~3, \href{https://doi.org/10.1007/s00493-007-2086-y}{253--267}.
+\bibitem{alon88} N. Alon, The linear arboricity of graphs,
+\emph{Israel J. Math.} \textbf{62} (1988), no.~3, \href{https://doi.org/10.1007/BF02783300}{311--325}.
+\bibitem{alon92} N. Alon, The strong chromatic number of a graph,
+\emph{Random Structures Algorithms} \textbf{3} (1992), no.~1, \href{https://doi.org/10.1002/rsa.3240030102}{1--7}.
+\bibitem{abd} J. Anderson, A. Bernshteyn, and A. Dhawan,
+Colouring graphs with forbidden bipartite subgraphs,
+\emph{Combin. Probab. Comput.} \textbf{32} (2023), no.~1, \href{https://doi.org/10.1017/S0963548322000104}{45--67}.
+\bibitem{am} M. Axenovich and R. R. Martin, On the strong chromatic
+number of graphs, \emph{SIAM J. Discrete Math.} \textbf{20} (2006), no.~3, \href{https://doi.org/10.1137/050633056}{741--747}.
+\bibitem{ct} D. Chakraborti and T. Tran, Approximate packing of
+independent transversals in locally sparse graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{175} (2025), \href{https://doi.org/10.1016/j.jctb.2025.07.005}{187--212}.
+\bibitem{dg} H. Dai and L. Gan, Independent transversals in hypergraphs
+with low codegrees, \href{https://arxiv.org/abs/2610.28468}{arXiv:2610.28468} (2026).
+\bibitem{el} P. Erd\H{o}s and L. Lov\'asz, Problems and results on
+3-chromatic hypergraphs and some related questions, in
+\emph{Infinite and Finite Sets} (Keszthely, 1973), Vol.~II,
+Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland, 1975, \href{https://users.renyi.hu/~p_erdos/1975-34.pdf}{609--627}.
+\bibitem{fellows} M. R. Fellows, Transversals of vertex partitions in graphs,
+\emph{SIAM J. Discrete Math.} \textbf{3} (1990), no.~2, \href{https://doi.org/10.1137/0403018}{206--215}.
+\bibitem{gs} S. Glock and B. Sudakov, An average degree condition for
+independent transversals, \emph{J. Combin. Theory Ser. B} \textbf{154}
+(2022), \href{https://doi.org/10.1016/j.jctb.2022.01.004}{370--391}.
+\bibitem{ghh} A. Graf, D. G. Harris, and P. Haxell, Algorithms for
+weighted independent transversals and strong colouring,
+\emph{ACM Trans. Algorithms} \textbf{18} (2021), no.~1, \href{https://doi.org/10.1145/3474057}{Art.~1}.
+\bibitem{hax01} P. E. Haxell, A note on vertex list colouring,
+\emph{Combin. Probab. Comput.} \textbf{10} (2001), no.~4, \href{https://doi.org/10.1017/S0963548301004758}{345--347}.
+\bibitem{hax04} P. E. Haxell, On the strong chromatic number,
+\emph{Combin. Probab. Comput.} \textbf{13} (2004), no.~6, \href{https://doi.org/10.1017/S0963548304006157}{857--865}.
+\bibitem{hax08} P. E. Haxell, An improved bound for the strong
+chromatic number, \emph{J. Graph Theory} \textbf{58} (2008), no.~2, \href{https://doi.org/10.1002/jgt.20300}{148--158}.
+\bibitem{kk} R. J. Kang and T. Kelly, Colorings, transversals, and local
+sparsity, \emph{Random Structures Algorithms} \textbf{61} (2022), no.~1, \href{https://doi.org/10.1002/rsa.21051}{173--192}.
+\bibitem{lo} A. Lo and N. Sanhueza-Matamala, An asymptotic bound for
+the strong chromatic number, \emph{Combin. Probab. Comput.} \textbf{28}
+(2019), no.~5, \href{https://doi.org/10.1017/S0963548318000561}{768--776}.
+\bibitem{ls} P.-S. Loh and B. Sudakov, Independent transversals in
+locally sparse graphs, \emph{J. Combin. Theory Ser. B} \textbf{97}
+(2007), no.~6, \href{https://doi.org/10.1016/j.jctb.2007.02.003}{904--918}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,44 @@
+{
+  "title": "The strong chromatic number of graphs with small codegree",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "name": "Peng, Qian",
+        "identifiers": [
+          {"scheme": "orcid", "identifier": "0009-0009-2486-2485"}
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "name": "Wu, Peiwei",
+        "identifiers": [
+          {"scheme": "orcid", "identifier": "0009-0008-3096-1669"}
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "description": "For every fixed integer t at least two and every positive epsilon, a graph of sufficiently large maximum degree D has strong chromatic number at most the ceiling of (1 + epsilon)D whenever every t vertices have at most kappa D common neighbors, for some positive kappa depending only on t and epsilon. The partition into blocks is arbitrary. For graphs excluding any fixed complete bipartite graph with both sides of size at least two, the optimal asymptotic coefficient is one, already sharp on stars. Blocks of unequal size at least (1 + epsilon)D admit a single independent transversal. Completing arbitrary blocks to cliques also permits list coloring from lists of size at least D when t-codegrees and the multiplicity of each color in each block are sufficiently small fractions of D.",
+  "publisher": "Zenodo",
+  "resource_type": {"id": "publication-preprint"},
+  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "rights": [{"id": "cc-by-4.0"}],
+  "languages": [{"id": "eng"}],
+  "subjects": [
+    {"subject": "MSC 2020: 05C15"},
+    {"subject": "MSC 2020: 05C35"},
+    {"subject": "MSC 2020: 05C70"},
+    {"subject": "Strong chromatic number"},
+    {"subject": "Independent transversal"},
+    {"subject": "Forbidden biclique"}
+  ]
+}
